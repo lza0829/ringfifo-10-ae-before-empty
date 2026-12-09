@@ -1,0 +1,1 @@
+ring_fifo_top.v: 中环 u16 ALMOST_EMPTY 3→2，水位三该亮却灭（串用浅环线值）

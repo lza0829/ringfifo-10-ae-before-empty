@@ -1,0 +1,41 @@
+[serve] root=/workspace
+[serve] iverilog=/tmp/eda/usr/bin/iverilog yosys=/tmp/eda/usr/bin/yosys
+[serve] 仿真上限=15000ms 综合上限=30000ms 端口=13020
+INFO:     Started server process [2105]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:13020 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54476 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34154 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34166 - "GET /api/limits HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40616 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40632 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40646 - "POST /api/sim/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40652 - "GET /api/level HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40662 - "GET /api/wave HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40678 - "GET /api/export/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40686 - "POST /api/drill/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40694 - "POST /api/drill/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40706 - "GET /api/wave HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40708 - "POST /api/drill/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40716 - "GET /api/ae HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40720 - "POST /api/drill/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40728 - "POST /api/synth/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40734 - "GET /api/limits HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40742 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40756 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40766 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40780 - "POST /api/drill/run-all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43252 - "GET /api/limits HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43262 - "POST /api/sim/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43276 - "POST /api/synth/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43286 - "GET /api/limits HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43292 - "GET /api/wave HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43296 - "GET /api/export/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43310 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60798 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60802 - "POST /api/sim/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60810 - "GET /api/level HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60812 - "GET /api/wave HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40504 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47962 - "GET /api/export/summary HTTP/1.1" 200 OK

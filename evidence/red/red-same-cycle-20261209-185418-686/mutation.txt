@@ -1,0 +1,1 @@
+ring_fifo.v: almost_empty 改为 (level == 0)，AE 与空同拍才亮

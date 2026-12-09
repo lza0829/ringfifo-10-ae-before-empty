@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from .catalog import DRILLS, INSTANCES
 from .workspace import RingWorkspace
+from .ae_check import ae_export_lines
 
 ROOT = Path(
     os.environ.get("环队目录")
@@ -112,6 +113,12 @@ def wave():
     return ws.wave_view()
 
 
+@app.get("/api/ae")
+def ae_timing():
+    """几乎空先于空的同轮核对结论（水位牌/波迹/导出/演阵共用口径）。"""
+    return ws.ae_view()
+
+
 @app.post("/api/sim/run")
 def sim_run():
     sim = ws.run_sim()
@@ -177,20 +184,28 @@ def export_summary():
     lines = [
         "环队 · 队况摘要",
         f"时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
+        f"仿真轮次：{sim.get('轮次') or '无'}（{sim.get('时间戳') or ''}）",
         f"仿真：{'通过' if sim.get('通过') else '未过'} · 失败 {sim.get('失败条数')}",
         f"末态水位：{sim.get('末态水位')} · 满：{sim.get('末态满')} · 空：{sim.get('末态空')}",
-        f"综合：{'通过' if synth.get('通过') else '未过'} · 锁存告警 {synth.get('锁存告警')}",
-        "门闩：",
+        f"综合轮次：{synth.get('轮次') or '无'} · 综合：{'通过' if synth.get('通过') else '未过'} · 锁存告警 {synth.get('锁存告警')}",
     ]
+    # 几乎空时序勾证块：导出必须能勾到「几乎空且非空」拍，且与水位牌/波迹/演阵同口径
+    lines.extend(ae_export_lines(sim.get("几乎空时序") or {}, sim.get("轮次") or ""))
+    lines.append("门闩：")
     for name, g in gates.items():
         lines.append(f"- {name}：{'过' if g['通过'] else '未过'} · {g['说明']}")
     lines.append("实例：")
     for inst in INSTANCES:
-        lines.append(f"- 〔{inst['编号']}〕{inst['队名']} · 深{inst['深度']} · 位宽{inst['位宽']}")
+        lines.append(
+            f"- 〔{inst['编号']}〕{inst['队名']} · 深{inst['深度']} · 位宽{inst['位宽']}"
+            f" · 几乎空线{inst['几乎空线']}"
+        )
     text = "\n".join(lines)
     return {
         "标题": "队况摘要",
         "正文": text,
         "行": [{"内容": ln} for ln in lines],
+        "轮次": sim.get("轮次"),
+        "几乎空时序": sim.get("几乎空时序") or {},
         "整包通过": all(g["通过"] for g in gates.values()),
     }

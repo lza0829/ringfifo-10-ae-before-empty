@@ -1,0 +1,1838 @@
+
+-- Executing script file `/workspace/evidence/green/green-ae-lead-20261209-185416-753/synth.ys' --
+
+1. Executing Verilog-2005 frontend: /workspace/rtl/ring_fifo.v
+Parsing Verilog input from `/workspace/rtl/ring_fifo.v' to AST representation.
+Generating RTLIL representation for module `\ring_fifo'.
+Warning: Replacing memory \mem with list of registers. See /workspace/rtl/ring_fifo.v:48
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /workspace/rtl/ring_fifo_top.v
+Parsing Verilog input from `/workspace/rtl/ring_fifo_top.v' to AST representation.
+Generating RTLIL representation for module `\ring_fifo_top'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     \ring_fifo
+Parameter \DEPTH = 32
+Parameter \WIDTH = 8
+Parameter \ALMOST_FULL = 24
+Parameter \ALMOST_EMPTY = 4
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\ring_fifo'.
+Parameter \DEPTH = 32
+Parameter \WIDTH = 8
+Parameter \ALMOST_FULL = 24
+Parameter \ALMOST_EMPTY = 4
+Generating RTLIL representation for module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Warning: Replacing memory \mem with list of registers. See /workspace/rtl/ring_fifo.v:48
+Parameter \DEPTH = 16
+Parameter \WIDTH = 8
+Parameter \ALMOST_FULL = 12
+Parameter \ALMOST_EMPTY = 3
+
+3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\ring_fifo'.
+Parameter \DEPTH = 16
+Parameter \WIDTH = 8
+Parameter \ALMOST_FULL = 12
+Parameter \ALMOST_EMPTY = 3
+Generating RTLIL representation for module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Warning: Replacing memory \mem with list of registers. See /workspace/rtl/ring_fifo.v:48
+Parameter \DEPTH = 8
+Parameter \WIDTH = 8
+Parameter \ALMOST_FULL = 6
+Parameter \ALMOST_EMPTY = 2
+
+3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\ring_fifo'.
+Parameter \DEPTH = 8
+Parameter \WIDTH = 8
+Parameter \ALMOST_FULL = 6
+Parameter \ALMOST_EMPTY = 2
+Generating RTLIL representation for module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Warning: Replacing memory \mem with list of registers. See /workspace/rtl/ring_fifo.v:48
+
+3.5. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo
+Used module:     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo
+Used module:     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo
+
+3.6. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo
+Used module:     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo
+Used module:     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo
+Removing unused module `\ring_fifo'.
+Removed 1 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/workspace/rtl/ring_fifo.v:42$110 in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Marked 5 switch rules as full_case in process $proc$/workspace/rtl/ring_fifo.v:42$110 in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Removed 1 dead cases from process $proc$/workspace/rtl/ring_fifo.v:42$81 in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Marked 5 switch rules as full_case in process $proc$/workspace/rtl/ring_fifo.v:42$81 in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Removed 1 dead cases from process $proc$/workspace/rtl/ring_fifo.v:42$139 in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Marked 5 switch rules as full_case in process $proc$/workspace/rtl/ring_fifo.v:42$139 in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Removed a total of 3 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 15 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+Found async reset \rst_n in `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+Found async reset \rst_n in `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~12 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+     1/29: $3$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_DATA[7:0]$124
+     2/29: $2$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_DATA[7:0]$123
+     3/29: $2$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_ADDR[3:0]$122
+     4/29: $2$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$96_ADDR[3:0]$120
+     5/29: $2$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$96_DATA[7:0]$121
+     6/29: $1$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_DATA[7:0]$119
+     7/29: $1$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_ADDR[3:0]$118
+     8/29: $1$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$96_DATA[7:0]$117
+     9/29: $1$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$96_ADDR[3:0]$116
+    10/29: $1\i[31:0]
+    11/29: $0\mem[15][7:0]
+    12/29: $0\mem[14][7:0]
+    13/29: $0\mem[13][7:0]
+    14/29: $0\mem[12][7:0]
+    15/29: $0\mem[11][7:0]
+    16/29: $0\mem[10][7:0]
+    17/29: $0\mem[9][7:0]
+    18/29: $0\mem[8][7:0]
+    19/29: $0\mem[7][7:0]
+    20/29: $0\mem[6][7:0]
+    21/29: $0\mem[5][7:0]
+    22/29: $0\mem[4][7:0]
+    23/29: $0\mem[3][7:0]
+    24/29: $0\mem[2][7:0]
+    25/29: $0\mem[1][7:0]
+    26/29: $0\mem[0][7:0]
+    27/29: $0\rd_ptr[4:0]
+    28/29: $0\wr_ptr[4:0]
+    29/29: $0\rd_data[7:0]
+Creating decoders for process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+     1/45: $3$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_DATA[7:0]$95
+     2/45: $2$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_DATA[7:0]$94
+     3/45: $2$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_ADDR[4:0]$93
+     4/45: $2$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$67_ADDR[4:0]$91
+     5/45: $2$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$67_DATA[7:0]$92
+     6/45: $1$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_DATA[7:0]$90
+     7/45: $1$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_ADDR[4:0]$89
+     8/45: $1$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$67_DATA[7:0]$88
+     9/45: $1$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$67_ADDR[4:0]$87
+    10/45: $1\i[31:0]
+    11/45: $0\mem[31][7:0]
+    12/45: $0\mem[30][7:0]
+    13/45: $0\mem[29][7:0]
+    14/45: $0\mem[28][7:0]
+    15/45: $0\mem[27][7:0]
+    16/45: $0\mem[26][7:0]
+    17/45: $0\mem[25][7:0]
+    18/45: $0\mem[24][7:0]
+    19/45: $0\mem[23][7:0]
+    20/45: $0\mem[22][7:0]
+    21/45: $0\mem[21][7:0]
+    22/45: $0\mem[20][7:0]
+    23/45: $0\mem[19][7:0]
+    24/45: $0\mem[18][7:0]
+    25/45: $0\mem[17][7:0]
+    26/45: $0\mem[16][7:0]
+    27/45: $0\mem[15][7:0]
+    28/45: $0\mem[14][7:0]
+    29/45: $0\mem[13][7:0]
+    30/45: $0\mem[12][7:0]
+    31/45: $0\mem[11][7:0]
+    32/45: $0\mem[10][7:0]
+    33/45: $0\mem[9][7:0]
+    34/45: $0\mem[8][7:0]
+    35/45: $0\mem[7][7:0]
+    36/45: $0\mem[6][7:0]
+    37/45: $0\mem[5][7:0]
+    38/45: $0\mem[4][7:0]
+    39/45: $0\mem[3][7:0]
+    40/45: $0\mem[2][7:0]
+    41/45: $0\mem[1][7:0]
+    42/45: $0\mem[0][7:0]
+    43/45: $0\rd_ptr[5:0]
+    44/45: $0\wr_ptr[5:0]
+    45/45: $0\rd_data[7:0]
+Creating decoders for process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+     1/21: $3$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_DATA[7:0]$153
+     2/21: $2$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_DATA[7:0]$152
+     3/21: $2$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_ADDR[2:0]$151
+     4/21: $2$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$125_ADDR[2:0]$149
+     5/21: $2$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$125_DATA[7:0]$150
+     6/21: $1$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_DATA[7:0]$148
+     7/21: $1$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_ADDR[2:0]$147
+     8/21: $1$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$125_DATA[7:0]$146
+     9/21: $1$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$125_ADDR[2:0]$145
+    10/21: $1\i[31:0]
+    11/21: $0\mem[7][7:0]
+    12/21: $0\mem[6][7:0]
+    13/21: $0\mem[5][7:0]
+    14/21: $0\mem[4][7:0]
+    15/21: $0\mem[3][7:0]
+    16/21: $0\mem[2][7:0]
+    17/21: $0\mem[1][7:0]
+    18/21: $0\mem[0][7:0]
+    19/21: $0\rd_ptr[3:0]
+    20/21: $0\wr_ptr[3:0]
+    21/21: $0\rd_data[7:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\rd_data' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1209' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\wr_ptr' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1210' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\rd_ptr' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1211' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\i' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1212' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[0]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1213' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[1]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1214' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[2]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1215' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[3]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1216' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[4]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1217' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[5]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1218' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[6]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1219' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[7]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1220' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[8]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1221' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[9]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1222' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[10]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1223' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[11]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1224' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[12]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1225' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[13]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1226' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[14]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1227' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.\mem[15]' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1228' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$96_ADDR' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1229' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$96_DATA' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1230' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_ADDR' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1231' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_DATA' using process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+  created $adff cell `$procdff$1232' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\rd_data' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1233' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\wr_ptr' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1234' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\rd_ptr' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1235' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\i' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1236' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[0]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1237' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[1]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1238' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[2]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1239' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[3]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1240' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[4]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1241' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[5]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1242' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[6]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1243' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[7]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1244' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[8]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1245' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[9]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1246' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[10]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1247' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[11]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1248' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[12]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1249' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[13]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1250' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[14]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1251' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[15]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1252' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[16]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1253' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[17]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1254' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[18]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1255' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[19]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1256' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[20]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1257' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[21]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1258' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[22]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1259' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[23]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1260' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[24]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1261' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[25]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1262' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[26]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1263' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[27]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1264' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[28]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1265' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[29]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1266' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[30]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1267' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.\mem[31]' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1268' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$67_ADDR' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1269' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$67_DATA' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1270' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_ADDR' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1271' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_DATA' using process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+  created $adff cell `$procdff$1272' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\rd_data' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1273' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\wr_ptr' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1274' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\rd_ptr' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1275' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\i' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1276' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[0]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1277' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[1]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1278' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[2]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1279' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[3]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1280' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[4]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1281' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[5]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1282' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[6]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1283' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.\mem[7]' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1284' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$125_ADDR' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1285' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$mem2reg_wr$\mem$/workspace/rtl/ring_fifo.v:51$125_DATA' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1286' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_ADDR' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1287' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_DATA' using process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+  created $adff cell `$procdff$1288' with positive edge clock and negative level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+Removing empty process `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$110'.
+Found and cleaned up 4 empty switches in `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+Removing empty process `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$81'.
+Found and cleaned up 4 empty switches in `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+Removing empty process `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$proc$/workspace/rtl/ring_fifo.v:42$139'.
+Cleaned up 12 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+<suppressed ~3 debug messages>
+Optimizing module ring_fifo_top.
+<suppressed ~8 debug messages>
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+<suppressed ~3 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module ring_fifo_top.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\ring_fifo_top'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+<suppressed ~6 debug messages>
+Removed a total of 21 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 2/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$181.
+    dead port 2/2 on $mux $procmux$181.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 2/2 on $mux $procmux$178.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 2/2 on $mux $procmux$175.
+    dead port 2/2 on $mux $procmux$172.
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$441.
+    dead port 2/2 on $mux $procmux$441.
+    dead port 1/2 on $mux $procmux$438.
+    dead port 2/2 on $mux $procmux$438.
+    dead port 1/2 on $mux $procmux$435.
+    dead port 2/2 on $mux $procmux$435.
+    dead port 1/2 on $mux $procmux$432.
+    dead port 2/2 on $mux $procmux$432.
+    dead port 2/2 on $mux $procmux$429.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1130.
+    dead port 2/2 on $mux $procmux$1130.
+    dead port 1/2 on $mux $procmux$1127.
+    dead port 2/2 on $mux $procmux$1127.
+    dead port 1/2 on $mux $procmux$1124.
+    dead port 2/2 on $mux $procmux$1124.
+    dead port 1/2 on $mux $procmux$1121.
+    dead port 2/2 on $mux $procmux$1121.
+    dead port 2/2 on $mux $procmux$1118.
+Removed 27 multiplexer ports.
+<suppressed ~74 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1226 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[13]).
+Adding EN signal on $procdff$1227 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[14]).
+Adding EN signal on $procdff$1228 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[15]).
+Adding EN signal on $procdff$1209 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = $3$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$97_DATA[7:0]$124, Q = \rd_data).
+Adding EN signal on $procdff$1210 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = $add$/workspace/rtl/ring_fifo.v:27$98_Y, Q = \wr_ptr).
+Adding EN signal on $procdff$1211 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = $add$/workspace/rtl/ring_fifo.v:28$99_Y, Q = \rd_ptr).
+Handling D = Q on $procdff$1212 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (removing D path).
+Adding EN signal on $procdff$1213 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[0]).
+Adding EN signal on $procdff$1214 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[1]).
+Adding EN signal on $procdff$1215 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[2]).
+Adding EN signal on $procdff$1216 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[3]).
+Adding EN signal on $procdff$1217 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[4]).
+Adding EN signal on $procdff$1218 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[5]).
+Adding EN signal on $procdff$1219 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[6]).
+Adding EN signal on $procdff$1220 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[7]).
+Adding EN signal on $procdff$1221 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[8]).
+Adding EN signal on $procdff$1222 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[9]).
+Adding EN signal on $procdff$1223 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[10]).
+Adding EN signal on $procdff$1224 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[11]).
+Adding EN signal on $procdff$1225 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo (D = \wr_data, Q = \mem[12]).
+Setting constant 0-bit at position 0 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 1 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 2 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 3 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 4 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 5 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 6 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 7 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 8 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 9 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 10 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 11 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 12 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 13 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 14 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 15 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 16 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 17 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 18 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 19 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 20 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 21 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 22 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 23 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 24 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 25 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 26 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 27 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 28 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 29 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 30 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 0-bit at position 31 on $procdff$1212 ($dlatch) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 0 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 1 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 2 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 3 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 4 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 5 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 6 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 7 on $procdff$1232 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 0 on $procdff$1231 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 1 on $procdff$1231 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 2 on $procdff$1231 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Setting constant 1-bit at position 3 on $procdff$1231 ($adff) from module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Adding EN signal on $procdff$1266 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[29]).
+Adding EN signal on $procdff$1267 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[30]).
+Adding EN signal on $procdff$1268 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[31]).
+Adding EN signal on $procdff$1233 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = $3$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$68_DATA[7:0]$95, Q = \rd_data).
+Adding EN signal on $procdff$1234 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = $add$/workspace/rtl/ring_fifo.v:27$69_Y, Q = \wr_ptr).
+Adding EN signal on $procdff$1235 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = $add$/workspace/rtl/ring_fifo.v:28$70_Y, Q = \rd_ptr).
+Handling D = Q on $procdff$1236 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (removing D path).
+Adding EN signal on $procdff$1237 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[0]).
+Adding EN signal on $procdff$1238 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[1]).
+Adding EN signal on $procdff$1239 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[2]).
+Adding EN signal on $procdff$1240 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[3]).
+Adding EN signal on $procdff$1241 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[4]).
+Adding EN signal on $procdff$1242 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[5]).
+Adding EN signal on $procdff$1243 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[6]).
+Adding EN signal on $procdff$1244 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[7]).
+Adding EN signal on $procdff$1245 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[8]).
+Adding EN signal on $procdff$1246 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[9]).
+Adding EN signal on $procdff$1247 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[10]).
+Adding EN signal on $procdff$1248 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[11]).
+Adding EN signal on $procdff$1249 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[12]).
+Adding EN signal on $procdff$1250 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[13]).
+Adding EN signal on $procdff$1251 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[14]).
+Adding EN signal on $procdff$1252 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[15]).
+Adding EN signal on $procdff$1253 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[16]).
+Adding EN signal on $procdff$1254 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[17]).
+Adding EN signal on $procdff$1255 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[18]).
+Adding EN signal on $procdff$1256 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[19]).
+Adding EN signal on $procdff$1257 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[20]).
+Adding EN signal on $procdff$1258 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[21]).
+Adding EN signal on $procdff$1259 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[22]).
+Adding EN signal on $procdff$1260 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[23]).
+Adding EN signal on $procdff$1261 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[24]).
+Adding EN signal on $procdff$1262 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[25]).
+Adding EN signal on $procdff$1263 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[26]).
+Adding EN signal on $procdff$1264 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[27]).
+Adding EN signal on $procdff$1265 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo (D = \wr_data, Q = \mem[28]).
+Setting constant 0-bit at position 0 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 1 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 2 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 3 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 4 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 5 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 6 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 7 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 8 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 9 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 10 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 11 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 12 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 13 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 14 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 15 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 16 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 17 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 18 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 19 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 20 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 21 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 22 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 23 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 24 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 25 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 26 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 27 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 28 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 29 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 30 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 0-bit at position 31 on $procdff$1236 ($dlatch) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 0 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 1 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 2 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 3 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 4 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 5 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 6 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 7 on $procdff$1272 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 0 on $procdff$1271 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 1 on $procdff$1271 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 2 on $procdff$1271 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 3 on $procdff$1271 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Setting constant 1-bit at position 4 on $procdff$1271 ($adff) from module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Adding EN signal on $procdff$1282 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[5]).
+Adding EN signal on $procdff$1283 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[6]).
+Adding EN signal on $procdff$1284 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[7]).
+Adding EN signal on $procdff$1273 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = $3$mem2reg_rd$\mem$/workspace/rtl/ring_fifo.v:55$126_DATA[7:0]$153, Q = \rd_data).
+Adding EN signal on $procdff$1274 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = $add$/workspace/rtl/ring_fifo.v:27$127_Y, Q = \wr_ptr).
+Adding EN signal on $procdff$1275 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = $add$/workspace/rtl/ring_fifo.v:28$128_Y, Q = \rd_ptr).
+Handling D = Q on $procdff$1276 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (removing D path).
+Adding EN signal on $procdff$1277 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[0]).
+Adding EN signal on $procdff$1278 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[1]).
+Adding EN signal on $procdff$1279 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[2]).
+Adding EN signal on $procdff$1280 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[3]).
+Adding EN signal on $procdff$1281 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo (D = \wr_data, Q = \mem[4]).
+Setting constant 0-bit at position 0 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 1 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 2 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 3 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 4 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 5 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 6 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 7 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 8 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 9 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 10 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 11 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 12 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 13 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 14 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 15 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 16 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 17 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 18 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 19 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 20 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 21 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 22 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 23 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 24 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 25 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 26 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 27 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 28 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 29 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 30 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 0-bit at position 31 on $procdff$1276 ($dlatch) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 0 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 1 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 2 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 3 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 4 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 5 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 6 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 7 on $procdff$1288 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 0 on $procdff$1287 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 1 on $procdff$1287 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Setting constant 1-bit at position 2 on $procdff$1287 ($adff) from module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Removed 124 unused cells and 389 unused wires.
+<suppressed ~128 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+5.16. Finished OPT passes. (There is nothing left to do.)
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo
+Used module:     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo
+Used module:     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo
+Used module:     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo
+Used module:     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo...
+Checking module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo...
+Checking module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo...
+Checking module ring_fifo_top...
+Found and reported 0 problems.
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+Performed a total of 0 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.6.9. Finished OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.8.9. Finished OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 6) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$add$/workspace/rtl/ring_fifo.v:27$69 ($add).
+Removed top 5 bits (of 6) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$add$/workspace/rtl/ring_fifo.v:28$70 ($add).
+Removed top 27 bits (of 32) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$ge$/workspace/rtl/ring_fifo.v:38$79 ($ge).
+Removed top 29 bits (of 32) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$le$/workspace/rtl/ring_fifo.v:39$80 ($le).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$413_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$414_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$415_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$416_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$417_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$418_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$419_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$420_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$421_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$422_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$423_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$424_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$425_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$426_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$427_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$661_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$683_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$706_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$730_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$755_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$781_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$808_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$836_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$865_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$895_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$926_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$958_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$991_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$1025_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.$procmux$1060_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$add$/workspace/rtl/ring_fifo.v:27$127 ($add).
+Removed top 3 bits (of 4) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$add$/workspace/rtl/ring_fifo.v:28$128 ($add).
+Removed top 29 bits (of 32) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$ge$/workspace/rtl/ring_fifo.v:38$137 ($ge).
+Removed top 30 bits (of 32) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$le$/workspace/rtl/ring_fifo.v:39$138 ($le).
+Removed top 1 bits (of 3) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$procmux$1114_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$procmux$1115_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$procmux$1116_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$procmux$1164_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$procmux$1174_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.$procmux$1185_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$169_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$168_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$167_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$166_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$165_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$164_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$170_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$add$/workspace/rtl/ring_fifo.v:27$98 ($add).
+Removed top 4 bits (of 5) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$add$/workspace/rtl/ring_fifo.v:28$99 ($add).
+Removed top 28 bits (of 32) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$ge$/workspace/rtl/ring_fifo.v:38$108 ($ge).
+Removed top 30 bits (of 32) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$le$/workspace/rtl/ring_fifo.v:39$109 ($le).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$264_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$278_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$293_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$309_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$326_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$344_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.$procmux$363_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell ring_fifo_top.$eq$/workspace/rtl/ring_fifo_top.v:51$64 ($eq).
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo:
+  creating $macc model for $add$/workspace/rtl/ring_fifo.v:27$69 ($add).
+  creating $macc model for $add$/workspace/rtl/ring_fifo.v:28$70 ($add).
+  creating $macc model for $sub$/workspace/rtl/ring_fifo.v:34$76 ($sub).
+  creating $alu model for $macc $sub$/workspace/rtl/ring_fifo.v:34$76.
+  creating $alu model for $macc $add$/workspace/rtl/ring_fifo.v:28$70.
+  creating $alu model for $macc $add$/workspace/rtl/ring_fifo.v:27$69.
+  creating $alu model for $ge$/workspace/rtl/ring_fifo.v:38$79 ($ge): new $alu
+  creating $alu model for $le$/workspace/rtl/ring_fifo.v:39$80 ($le): new $alu
+  creating $alu cell for $le$/workspace/rtl/ring_fifo.v:39$80: $auto$alumacc.cc:485:replace_alu$1468
+  creating $alu cell for $ge$/workspace/rtl/ring_fifo.v:38$79: $auto$alumacc.cc:485:replace_alu$1481
+  creating $alu cell for $add$/workspace/rtl/ring_fifo.v:27$69: $auto$alumacc.cc:485:replace_alu$1490
+  creating $alu cell for $add$/workspace/rtl/ring_fifo.v:28$70: $auto$alumacc.cc:485:replace_alu$1493
+  creating $alu cell for $sub$/workspace/rtl/ring_fifo.v:34$76: $auto$alumacc.cc:485:replace_alu$1496
+  created 5 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo:
+  creating $macc model for $add$/workspace/rtl/ring_fifo.v:27$127 ($add).
+  creating $macc model for $add$/workspace/rtl/ring_fifo.v:28$128 ($add).
+  creating $macc model for $sub$/workspace/rtl/ring_fifo.v:34$134 ($sub).
+  creating $alu model for $macc $sub$/workspace/rtl/ring_fifo.v:34$134.
+  creating $alu model for $macc $add$/workspace/rtl/ring_fifo.v:28$128.
+  creating $alu model for $macc $add$/workspace/rtl/ring_fifo.v:27$127.
+  creating $alu model for $ge$/workspace/rtl/ring_fifo.v:38$137 ($ge): new $alu
+  creating $alu model for $le$/workspace/rtl/ring_fifo.v:39$138 ($le): new $alu
+  creating $alu cell for $le$/workspace/rtl/ring_fifo.v:39$138: $auto$alumacc.cc:485:replace_alu$1501
+  creating $alu cell for $ge$/workspace/rtl/ring_fifo.v:38$137: $auto$alumacc.cc:485:replace_alu$1514
+  creating $alu cell for $add$/workspace/rtl/ring_fifo.v:27$127: $auto$alumacc.cc:485:replace_alu$1523
+  creating $alu cell for $add$/workspace/rtl/ring_fifo.v:28$128: $auto$alumacc.cc:485:replace_alu$1526
+  creating $alu cell for $sub$/workspace/rtl/ring_fifo.v:34$134: $auto$alumacc.cc:485:replace_alu$1529
+  created 5 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo:
+  creating $macc model for $add$/workspace/rtl/ring_fifo.v:27$98 ($add).
+  creating $macc model for $add$/workspace/rtl/ring_fifo.v:28$99 ($add).
+  creating $macc model for $sub$/workspace/rtl/ring_fifo.v:34$105 ($sub).
+  creating $alu model for $macc $sub$/workspace/rtl/ring_fifo.v:34$105.
+  creating $alu model for $macc $add$/workspace/rtl/ring_fifo.v:28$99.
+  creating $alu model for $macc $add$/workspace/rtl/ring_fifo.v:27$98.
+  creating $alu model for $ge$/workspace/rtl/ring_fifo.v:38$108 ($ge): new $alu
+  creating $alu model for $le$/workspace/rtl/ring_fifo.v:39$109 ($le): new $alu
+  creating $alu cell for $le$/workspace/rtl/ring_fifo.v:39$109: $auto$alumacc.cc:485:replace_alu$1534
+  creating $alu cell for $ge$/workspace/rtl/ring_fifo.v:38$108: $auto$alumacc.cc:485:replace_alu$1547
+  creating $alu cell for $add$/workspace/rtl/ring_fifo.v:27$98: $auto$alumacc.cc:485:replace_alu$1556
+  creating $alu cell for $add$/workspace/rtl/ring_fifo.v:28$99: $auto$alumacc.cc:485:replace_alu$1559
+  creating $alu cell for $sub$/workspace/rtl/ring_fifo.v:34$105: $auto$alumacc.cc:485:replace_alu$1562
+  created 5 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module ring_fifo_top:
+  created 0 $alu and 0 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+Performed a total of 0 changes.
+
+6.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.14.16. Finished OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+<suppressed ~2 debug messages>
+Optimizing module ring_fifo_top.
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+Removed 5 unused cells and 5 unused wires.
+<suppressed ~8 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ring_fifo_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+  Optimizing cells in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+  Optimizing cells in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+  Optimizing cells in module \ring_fifo_top.
+Performed a total of 0 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.19.10. Finished OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /tmp/eda/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/eda/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$7af24cf7f572852703f08ef7a936c59efa2c57af\_90_alu for cells of type $alu.
+Using template $paramod$75a16668b548c3bac59647e2f0c7dad55b2b94b9\_90_pmux for cells of type $pmux.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$83dd457849c736323edf2edb15923eb27f99c683\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using template $paramod$d7387fdb214042e5ef2d69a3f74948694b4bb65e\_90_pmux for cells of type $pmux.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod$e04283ca12514baf3d204c6994bec8f178dd89f8\_90_alu for cells of type $alu.
+Using template $paramod$6ba54b61bec527cafa150e8a07b7a00b3ebca06c\_90_pmux for cells of type $pmux.
+Using template $paramod$4f7462fd7944a40ab328577064922bdf555975a5\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1496 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+<suppressed ~449 debug messages>
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+<suppressed ~139 debug messages>
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+<suppressed ~225 debug messages>
+Optimizing module ring_fifo_top.
+<suppressed ~40 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+<suppressed ~993 debug messages>
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+<suppressed ~156 debug messages>
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+<suppressed ~387 debug messages>
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 512 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+Removed 59 unused cells and 1351 unused wires.
+<suppressed ~63 debug messages>
+
+6.21.5. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Extracting gate netlist of module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo' to `<abc-temp-dir>/input.blif'..
+Extracted 830 gates and 1100 wires to a netlist network with 270 inputs and 64 outputs.
+
+6.22.1.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:             ORNOT cells:       21
+ABC RESULTS:                OR cells:      345
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:            ANDNOT cells:      310
+ABC RESULTS:              XNOR cells:        8
+ABC RESULTS:              NAND cells:       20
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:               XOR cells:       11
+ABC RESULTS:        internal signals:      766
+ABC RESULTS:           input signals:      270
+ABC RESULTS:          output signals:       64
+Removing temp directory.
+
+6.22.2. Extracting gate netlist of module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo' to `<abc-temp-dir>/input.blif'..
+Extracted 225 gates and 299 wires to a netlist network with 74 inputs and 34 outputs.
+
+6.22.2.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.2.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:            ANDNOT cells:       46
+ABC RESULTS:               AND cells:       45
+ABC RESULTS:                OR cells:       63
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:              NAND cells:        5
+ABC RESULTS:               XOR cells:        7
+ABC RESULTS:        internal signals:      191
+ABC RESULTS:           input signals:       74
+ABC RESULTS:          output signals:       34
+Removing temp directory.
+
+6.22.3. Extracting gate netlist of module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo' to `<abc-temp-dir>/input.blif'..
+Extracted 430 gates and 570 wires to a netlist network with 140 inputs and 45 outputs.
+
+6.22.3.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.3.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:        5
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:             ORNOT cells:       18
+ABC RESULTS:            ANDNOT cells:      151
+ABC RESULTS:                OR cells:      146
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:               XOR cells:       10
+ABC RESULTS:        internal signals:      385
+ABC RESULTS:           input signals:      140
+ABC RESULTS:          output signals:       45
+Removing temp directory.
+
+6.22.4. Extracting gate netlist of module `\ring_fifo_top' to `<abc-temp-dir>/input.blif'..
+Extracted 50 gates and 106 wires to a netlist network with 55 inputs and 24 outputs.
+
+6.22.4.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.4.2. Re-integrating ABC results.
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               MUX cells:       33
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:            ANDNOT cells:        9
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:       55
+ABC RESULTS:          output signals:       24
+Removing temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo.
+Optimizing module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo.
+Optimizing module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo.
+Optimizing module ring_fifo_top.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo'.
+Finding identical cells in module `$paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo'.
+Finding identical cells in module `$paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\ring_fifo_top'.
+Removed a total of 2 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo..
+Finding unused cells or wires in module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo..
+Finding unused cells or wires in module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo..
+Finding unused cells or wires in module \ring_fifo_top..
+Removed 0 unused cells and 1152 unused wires.
+<suppressed ~4 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo
+Used module:     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo
+Used module:     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \ring_fifo_top
+Used module:     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo
+Used module:     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo
+Used module:     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo ===
+
+   Number of wires:                756
+   Number of wire bits:           1057
+   Number of public wires:          50
+   Number of public wire bits:     344
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1013
+     $_ANDNOT_                     310
+     $_AND_                          7
+     $_DFFE_PN0P_                  276
+     $_MUX_                          8
+     $_NAND_                        20
+     $_NOR_                          2
+     $_NOT_                          5
+     $_ORNOT_                       21
+     $_OR_                         345
+     $_XNOR_                         8
+     $_XOR_                         11
+
+=== $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo ===
+
+   Number of wires:                193
+   Number of wire bits:            316
+   Number of public wires:          26
+   Number of public wire bits:     142
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                272
+     $_ANDNOT_                      46
+     $_AND_                         45
+     $_DFFE_PN0P_                   80
+     $_MUX_                          8
+     $_NAND_                         5
+     $_NOR_                          3
+     $_NOT_                          5
+     $_ORNOT_                        6
+     $_OR_                          63
+     $_XNOR_                         4
+     $_XOR_                          7
+
+=== $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo ===
+
+   Number of wires:                368
+   Number of wire bits:            552
+   Number of public wires:          34
+   Number of public wire bits:     211
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                508
+     $_ANDNOT_                     151
+     $_AND_                         13
+     $_DFFE_PN0P_                  146
+     $_MUX_                          8
+     $_NAND_                         6
+     $_NOT_                          5
+     $_ORNOT_                       18
+     $_OR_                         146
+     $_XNOR_                         5
+     $_XOR_                         10
+
+=== ring_fifo_top ===
+
+   Number of wires:                 59
+   Number of wire bits:            112
+   Number of public wires:          30
+   Number of public wire bits:      83
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 50
+     $_ANDNOT_                       9
+     $_MUX_                         33
+     $_NAND_                         1
+     $_NOR_                          1
+     $_ORNOT_                        2
+     $_OR_                           1
+     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo      1
+     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo      1
+     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo      1
+
+=== design hierarchy ===
+
+   ring_fifo_top                     1
+     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo      1
+     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo      1
+     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo      1
+
+   Number of wires:               1376
+   Number of wire bits:           2037
+   Number of public wires:         140
+   Number of public wire bits:     780
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1840
+     $_ANDNOT_                     516
+     $_AND_                         65
+     $_DFFE_PN0P_                  502
+     $_MUX_                         57
+     $_NAND_                        32
+     $_NOR_                          6
+     $_NOT_                         15
+     $_ORNOT_                       47
+     $_OR_                         555
+     $_XNOR_                        17
+     $_XOR_                         28
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo...
+Checking module $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo...
+Checking module $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo...
+Checking module ring_fifo_top...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo ===
+
+   Number of wires:                756
+   Number of wire bits:           1057
+   Number of public wires:          50
+   Number of public wire bits:     344
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1013
+     $_ANDNOT_                     310
+     $_AND_                          7
+     $_DFFE_PN0P_                  276
+     $_MUX_                          8
+     $_NAND_                        20
+     $_NOR_                          2
+     $_NOT_                          5
+     $_ORNOT_                       21
+     $_OR_                         345
+     $_XNOR_                         8
+     $_XOR_                         11
+
+=== $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo ===
+
+   Number of wires:                193
+   Number of wire bits:            316
+   Number of public wires:          26
+   Number of public wire bits:     142
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                272
+     $_ANDNOT_                      46
+     $_AND_                         45
+     $_DFFE_PN0P_                   80
+     $_MUX_                          8
+     $_NAND_                         5
+     $_NOR_                          3
+     $_NOT_                          5
+     $_ORNOT_                        6
+     $_OR_                          63
+     $_XNOR_                         4
+     $_XOR_                          7
+
+=== $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo ===
+
+   Number of wires:                368
+   Number of wire bits:            552
+   Number of public wires:          34
+   Number of public wire bits:     211
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                508
+     $_ANDNOT_                     151
+     $_AND_                         13
+     $_DFFE_PN0P_                  146
+     $_MUX_                          8
+     $_NAND_                         6
+     $_NOT_                          5
+     $_ORNOT_                       18
+     $_OR_                         146
+     $_XNOR_                         5
+     $_XOR_                         10
+
+=== ring_fifo_top ===
+
+   Number of wires:                 59
+   Number of wire bits:            112
+   Number of public wires:          30
+   Number of public wire bits:      83
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 50
+     $_ANDNOT_                       9
+     $_MUX_                         33
+     $_NAND_                         1
+     $_NOR_                          1
+     $_ORNOT_                        2
+     $_OR_                           1
+     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo      1
+     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo      1
+     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo      1
+
+=== design hierarchy ===
+
+   ring_fifo_top                     1
+     $paramod$0c884c68623e54f92146b4b1165e7b952a8e53fa\ring_fifo      1
+     $paramod$58d5145273f869c79e7be9f46f3ce0c2c0c14f55\ring_fifo      1
+     $paramod$dda4756ad0cb0af645033bfb6e35d564ebdb5195\ring_fifo      1
+
+   Number of wires:               1376
+   Number of wire bits:           2037
+   Number of public wires:         140
+   Number of public wire bits:     780
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1840
+     $_ANDNOT_                     516
+     $_AND_                         65
+     $_DFFE_PN0P_                  502
+     $_MUX_                         57
+     $_NAND_                        32
+     $_NOR_                          6
+     $_NOT_                         15
+     $_ORNOT_                       47
+     $_OR_                         555
+     $_XNOR_                        17
+     $_XOR_                         28
+
+Warnings: 1 unique messages, 4 total
+End of script. Logfile hash: 21448798db, CPU: user 1.17s system 0.05s, MEM: 25.07 MB peak
+Yosys 0.23 (git sha1 7ce5011c24b)
+Time spent: 28% 1x abc (0 sec), 19% 26x opt_expr (0 sec), ...

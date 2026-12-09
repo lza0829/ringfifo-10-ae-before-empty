@@ -1,0 +1,207 @@
+BEGIN ringfifo tb
+ROW 1 sel=0 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 2 sel=0 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 3 sel=0 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 4 sel=0 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 5 sel=0 wr=0 wd=00 rd=1 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 6 sel=0 wr=1 wd=10 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 7 sel=0 wr=1 wd=11 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 8 sel=0 wr=1 wd=12 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 9 sel=0 wr=1 wd=13 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 10 sel=0 wr=1 wd=14 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 11 sel=0 wr=0 wd=14 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 12 sel=0 wr=0 wd=14 rd=1 rdv=10 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 13 sel=0 wr=0 wd=14 rd=1 rdv=11 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 14 sel=0 wr=0 wd=14 rd=0 rdv=11 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 15 sel=0 wr=1 wd=a0 rd=0 rdv=11 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 16 sel=0 wr=1 wd=a1 rd=0 rdv=11 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 17 sel=0 wr=1 wd=a2 rd=0 rdv=11 full=0 empty=0 af=1 ae=1 lvl=6
+ROW 18 sel=0 wr=1 wd=a3 rd=0 rdv=11 full=0 empty=0 af=1 ae=1 lvl=7
+ROW 19 sel=0 wr=1 wd=a4 rd=0 rdv=11 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 20 sel=0 wr=0 wd=a4 rd=0 rdv=11 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 21 sel=0 wr=1 wd=ff rd=0 rdv=11 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 22 sel=0 wr=0 wd=ff rd=0 rdv=11 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 23 sel=0 wr=1 wd=55 rd=1 rdv=12 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 24 sel=0 wr=0 wd=55 rd=0 rdv=12 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 25 sel=0 wr=0 wd=55 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 26 sel=0 wr=0 wd=55 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 27 sel=1 wr=1 wd=00 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 28 sel=1 wr=1 wd=01 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 29 sel=1 wr=1 wd=02 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 30 sel=1 wr=1 wd=03 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 31 sel=1 wr=1 wd=04 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 32 sel=1 wr=1 wd=05 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=6
+ROW 33 sel=1 wr=1 wd=06 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=7
+ROW 34 sel=1 wr=1 wd=07 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=8
+ROW 35 sel=1 wr=1 wd=08 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=9
+ROW 36 sel=1 wr=1 wd=09 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 37 sel=1 wr=0 wd=09 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 38 sel=1 wr=1 wd=30 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 39 sel=1 wr=0 wd=30 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 40 sel=1 wr=0 wd=30 rd=1 rdv=00 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 41 sel=1 wr=0 wd=30 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 42 sel=1 wr=1 wd=31 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 43 sel=1 wr=0 wd=31 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 44 sel=1 wr=0 wd=31 rd=1 rdv=01 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 45 sel=1 wr=0 wd=31 rd=0 rdv=01 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 46 sel=1 wr=1 wd=32 rd=0 rdv=01 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 47 sel=1 wr=0 wd=32 rd=0 rdv=01 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 48 sel=1 wr=0 wd=32 rd=1 rdv=02 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 49 sel=1 wr=0 wd=32 rd=0 rdv=02 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 50 sel=1 wr=1 wd=33 rd=0 rdv=02 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 51 sel=1 wr=0 wd=33 rd=0 rdv=02 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 52 sel=1 wr=0 wd=33 rd=1 rdv=03 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 53 sel=1 wr=0 wd=33 rd=0 rdv=03 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 54 sel=1 wr=0 wd=33 rd=1 rdv=04 full=0 empty=0 af=0 ae=1 lvl=9
+ROW 55 sel=1 wr=0 wd=33 rd=1 rdv=05 full=0 empty=0 af=0 ae=1 lvl=8
+ROW 56 sel=1 wr=0 wd=33 rd=1 rdv=06 full=0 empty=0 af=0 ae=1 lvl=7
+ROW 57 sel=1 wr=0 wd=33 rd=1 rdv=07 full=0 empty=0 af=0 ae=1 lvl=6
+ROW 58 sel=1 wr=0 wd=33 rd=1 rdv=08 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 59 sel=1 wr=0 wd=33 rd=1 rdv=09 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 60 sel=1 wr=0 wd=33 rd=1 rdv=30 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 61 sel=1 wr=0 wd=33 rd=0 rdv=30 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 62 sel=1 wr=0 wd=33 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 63 sel=1 wr=0 wd=33 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 64 sel=2 wr=1 wd=40 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 65 sel=2 wr=1 wd=41 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 66 sel=2 wr=1 wd=42 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 67 sel=2 wr=1 wd=43 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 68 sel=2 wr=1 wd=44 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 69 sel=2 wr=1 wd=45 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=6
+ROW 70 sel=2 wr=1 wd=46 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=7
+ROW 71 sel=2 wr=1 wd=47 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=8
+ROW 72 sel=2 wr=1 wd=48 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=9
+ROW 73 sel=2 wr=1 wd=49 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=10
+ROW 74 sel=2 wr=1 wd=4a rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 75 sel=2 wr=1 wd=4b rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=12
+ROW 76 sel=2 wr=1 wd=4c rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=13
+ROW 77 sel=2 wr=1 wd=4d rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=14
+ROW 78 sel=2 wr=1 wd=4e rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=15
+ROW 79 sel=2 wr=1 wd=4f rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=16
+ROW 80 sel=2 wr=1 wd=50 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=17
+ROW 81 sel=2 wr=1 wd=51 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=18
+ROW 82 sel=2 wr=1 wd=52 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=19
+ROW 83 sel=2 wr=1 wd=53 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=20
+ROW 84 sel=2 wr=0 wd=53 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=20
+ROW 85 sel=2 wr=0 wd=53 rd=1 rdv=40 full=0 empty=0 af=0 ae=0 lvl=19
+ROW 86 sel=2 wr=0 wd=53 rd=1 rdv=41 full=0 empty=0 af=0 ae=0 lvl=18
+ROW 87 sel=2 wr=0 wd=53 rd=1 rdv=42 full=0 empty=0 af=0 ae=0 lvl=17
+ROW 88 sel=2 wr=0 wd=53 rd=1 rdv=43 full=0 empty=0 af=0 ae=0 lvl=16
+ROW 89 sel=2 wr=0 wd=53 rd=1 rdv=44 full=0 empty=0 af=0 ae=0 lvl=15
+ROW 90 sel=2 wr=0 wd=53 rd=1 rdv=45 full=0 empty=0 af=0 ae=0 lvl=14
+ROW 91 sel=2 wr=0 wd=53 rd=1 rdv=46 full=0 empty=0 af=0 ae=0 lvl=13
+ROW 92 sel=2 wr=0 wd=53 rd=1 rdv=47 full=0 empty=0 af=0 ae=0 lvl=12
+ROW 93 sel=2 wr=0 wd=53 rd=0 rdv=47 full=0 empty=0 af=0 ae=0 lvl=12
+ROW 94 sel=0 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 95 sel=0 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+AESCEN BEGIN sel=0 line=2 from=8 cyc=95
+ROW 96 sel=0 wr=1 wd=10 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 97 sel=0 wr=1 wd=11 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 98 sel=0 wr=1 wd=12 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 99 sel=0 wr=1 wd=13 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 100 sel=0 wr=1 wd=14 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 101 sel=0 wr=1 wd=15 rd=0 rdv=00 full=0 empty=0 af=1 ae=1 lvl=6
+ROW 102 sel=0 wr=1 wd=16 rd=0 rdv=00 full=0 empty=0 af=1 ae=1 lvl=7
+ROW 103 sel=0 wr=1 wd=17 rd=0 rdv=00 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 104 sel=0 wr=0 wd=17 rd=0 rdv=00 full=1 empty=0 af=1 ae=1 lvl=8
+ROW 105 sel=0 wr=0 wd=17 rd=1 rdv=10 full=0 empty=0 af=1 ae=1 lvl=7
+FAIL AE-GLITCH sel=0 lvl=7 line=2 cyc=105
+ROW 106 sel=0 wr=0 wd=17 rd=1 rdv=11 full=0 empty=0 af=1 ae=1 lvl=6
+FAIL AE-GLITCH sel=0 lvl=6 line=2 cyc=106
+ROW 107 sel=0 wr=0 wd=17 rd=1 rdv=12 full=0 empty=0 af=0 ae=1 lvl=5
+FAIL AE-GLITCH sel=0 lvl=5 line=2 cyc=107
+ROW 108 sel=0 wr=0 wd=17 rd=1 rdv=13 full=0 empty=0 af=0 ae=1 lvl=4
+FAIL AE-GLITCH sel=0 lvl=4 line=2 cyc=108
+ROW 109 sel=0 wr=0 wd=17 rd=1 rdv=14 full=0 empty=0 af=0 ae=1 lvl=3
+FAIL AE-GLITCH sel=0 lvl=3 line=2 cyc=109
+ROW 110 sel=0 wr=0 wd=17 rd=1 rdv=15 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 111 sel=0 wr=0 wd=17 rd=1 rdv=16 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 112 sel=0 wr=0 wd=17 rd=1 rdv=17 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 113 sel=0 wr=0 wd=17 rd=0 rdv=17 full=0 empty=1 af=0 ae=1 lvl=0
+AESCEN END sel=0 line=2 from=8 lead=7 linepoint=1 cyc=113
+ROW 114 sel=2 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 115 sel=2 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+AESCEN BEGIN sel=2 line=4 from=20 cyc=115
+ROW 116 sel=2 wr=1 wd=10 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 117 sel=2 wr=1 wd=11 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 118 sel=2 wr=1 wd=12 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 119 sel=2 wr=1 wd=13 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 120 sel=2 wr=1 wd=14 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 121 sel=2 wr=1 wd=15 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=6
+ROW 122 sel=2 wr=1 wd=16 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=7
+ROW 123 sel=2 wr=1 wd=17 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=8
+ROW 124 sel=2 wr=1 wd=18 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=9
+ROW 125 sel=2 wr=1 wd=19 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=10
+ROW 126 sel=2 wr=1 wd=1a rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 127 sel=2 wr=1 wd=1b rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=12
+ROW 128 sel=2 wr=1 wd=1c rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=13
+ROW 129 sel=2 wr=1 wd=1d rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=14
+ROW 130 sel=2 wr=1 wd=1e rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=15
+ROW 131 sel=2 wr=1 wd=1f rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=16
+ROW 132 sel=2 wr=1 wd=20 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=17
+ROW 133 sel=2 wr=1 wd=21 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=18
+ROW 134 sel=2 wr=1 wd=22 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=19
+ROW 135 sel=2 wr=1 wd=23 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=20
+ROW 136 sel=2 wr=0 wd=23 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=20
+ROW 137 sel=2 wr=0 wd=23 rd=1 rdv=10 full=0 empty=0 af=0 ae=0 lvl=19
+ROW 138 sel=2 wr=0 wd=23 rd=1 rdv=11 full=0 empty=0 af=0 ae=0 lvl=18
+ROW 139 sel=2 wr=0 wd=23 rd=1 rdv=12 full=0 empty=0 af=0 ae=0 lvl=17
+ROW 140 sel=2 wr=0 wd=23 rd=1 rdv=13 full=0 empty=0 af=0 ae=0 lvl=16
+ROW 141 sel=2 wr=0 wd=23 rd=1 rdv=14 full=0 empty=0 af=0 ae=0 lvl=15
+ROW 142 sel=2 wr=0 wd=23 rd=1 rdv=15 full=0 empty=0 af=0 ae=0 lvl=14
+ROW 143 sel=2 wr=0 wd=23 rd=1 rdv=16 full=0 empty=0 af=0 ae=0 lvl=13
+ROW 144 sel=2 wr=0 wd=23 rd=1 rdv=17 full=0 empty=0 af=0 ae=0 lvl=12
+ROW 145 sel=2 wr=0 wd=23 rd=1 rdv=18 full=0 empty=0 af=0 ae=0 lvl=11
+ROW 146 sel=2 wr=0 wd=23 rd=1 rdv=19 full=0 empty=0 af=0 ae=1 lvl=10
+FAIL AE-GLITCH sel=2 lvl=10 line=4 cyc=146
+ROW 147 sel=2 wr=0 wd=23 rd=1 rdv=1a full=0 empty=0 af=0 ae=1 lvl=9
+FAIL AE-GLITCH sel=2 lvl=9 line=4 cyc=147
+ROW 148 sel=2 wr=0 wd=23 rd=1 rdv=1b full=0 empty=0 af=0 ae=1 lvl=8
+FAIL AE-GLITCH sel=2 lvl=8 line=4 cyc=148
+ROW 149 sel=2 wr=0 wd=23 rd=1 rdv=1c full=0 empty=0 af=0 ae=1 lvl=7
+FAIL AE-GLITCH sel=2 lvl=7 line=4 cyc=149
+ROW 150 sel=2 wr=0 wd=23 rd=1 rdv=1d full=0 empty=0 af=0 ae=1 lvl=6
+FAIL AE-GLITCH sel=2 lvl=6 line=4 cyc=150
+ROW 151 sel=2 wr=0 wd=23 rd=1 rdv=1e full=0 empty=0 af=0 ae=1 lvl=5
+FAIL AE-GLITCH sel=2 lvl=5 line=4 cyc=151
+ROW 152 sel=2 wr=0 wd=23 rd=1 rdv=1f full=0 empty=0 af=0 ae=1 lvl=4
+ROW 153 sel=2 wr=0 wd=23 rd=1 rdv=20 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 154 sel=2 wr=0 wd=23 rd=1 rdv=21 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 155 sel=2 wr=0 wd=23 rd=1 rdv=22 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 156 sel=2 wr=0 wd=23 rd=1 rdv=23 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 157 sel=2 wr=0 wd=23 rd=0 rdv=23 full=0 empty=1 af=0 ae=1 lvl=0
+AESCEN END sel=2 line=4 from=20 lead=10 linepoint=1 cyc=157
+ROW 158 sel=1 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 159 sel=1 wr=0 wd=00 rd=0 rdv=00 full=0 empty=1 af=0 ae=1 lvl=0
+AESCEN BEGIN sel=1 line=3 from=10 cyc=159
+ROW 160 sel=1 wr=1 wd=10 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 161 sel=1 wr=1 wd=11 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 162 sel=1 wr=1 wd=12 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 163 sel=1 wr=1 wd=13 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=4
+ROW 164 sel=1 wr=1 wd=14 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=5
+ROW 165 sel=1 wr=1 wd=15 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=6
+ROW 166 sel=1 wr=1 wd=16 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=7
+ROW 167 sel=1 wr=1 wd=17 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=8
+ROW 168 sel=1 wr=1 wd=18 rd=0 rdv=00 full=0 empty=0 af=0 ae=1 lvl=9
+ROW 169 sel=1 wr=1 wd=19 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 170 sel=1 wr=0 wd=19 rd=0 rdv=00 full=0 empty=0 af=0 ae=0 lvl=10
+ROW 171 sel=1 wr=0 wd=19 rd=1 rdv=10 full=0 empty=0 af=0 ae=1 lvl=9
+FAIL AE-GLITCH sel=1 lvl=9 line=3 cyc=171
+ROW 172 sel=1 wr=0 wd=19 rd=1 rdv=11 full=0 empty=0 af=0 ae=1 lvl=8
+FAIL AE-GLITCH sel=1 lvl=8 line=3 cyc=172
+ROW 173 sel=1 wr=0 wd=19 rd=1 rdv=12 full=0 empty=0 af=0 ae=1 lvl=7
+FAIL AE-GLITCH sel=1 lvl=7 line=3 cyc=173
+ROW 174 sel=1 wr=0 wd=19 rd=1 rdv=13 full=0 empty=0 af=0 ae=1 lvl=6
+FAIL AE-GLITCH sel=1 lvl=6 line=3 cyc=174
+ROW 175 sel=1 wr=0 wd=19 rd=1 rdv=14 full=0 empty=0 af=0 ae=1 lvl=5
+FAIL AE-GLITCH sel=1 lvl=5 line=3 cyc=175
+ROW 176 sel=1 wr=0 wd=19 rd=1 rdv=15 full=0 empty=0 af=0 ae=1 lvl=4
+FAIL AE-GLITCH sel=1 lvl=4 line=3 cyc=176
+ROW 177 sel=1 wr=0 wd=19 rd=1 rdv=16 full=0 empty=0 af=0 ae=1 lvl=3
+ROW 178 sel=1 wr=0 wd=19 rd=1 rdv=17 full=0 empty=0 af=0 ae=1 lvl=2
+ROW 179 sel=1 wr=0 wd=19 rd=1 rdv=18 full=0 empty=0 af=0 ae=1 lvl=1
+ROW 180 sel=1 wr=0 wd=19 rd=1 rdv=19 full=0 empty=1 af=0 ae=1 lvl=0
+ROW 181 sel=1 wr=0 wd=19 rd=0 rdv=19 full=0 empty=1 af=0 ae=1 lvl=0
+AESCEN END sel=1 line=3 from=10 lead=9 linepoint=1 cyc=181
+FAIL count=17
+END ringfifo tb

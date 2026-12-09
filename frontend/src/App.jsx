@@ -31,6 +31,83 @@ function LevelGauge({ level, depth = 32 }) {
   )
 }
 
+function AePanel({ report, round }) {
+  const segs = report?.分档 ? Object.values(report.分档) : []
+  if (!segs.length) return null
+  return (
+    <div className="ae-panel">
+      <div className="ae-panel-head">
+        <h3>几乎空先于空 · 同轮核对</h3>
+        {round && <span className="round-chip">{round}</span>}
+        <Badge ok={!!report.通过} text={report.通过 ? '三档时序全绿' : '存在红态'} />
+      </div>
+      <p className="note">{report.口径}</p>
+      <div className="ae-cards">
+        {segs.map((s) => {
+          const lead = s.先行核对 || {}
+          const lp = lead.线点拍
+          return (
+            <article key={s.编号} className={`ae-card ${s.通过 ? 'ok' : 'bad'}`}>
+              <header>
+                <strong>〔{s.编号}〕{s.队名}</strong>
+                <Badge ok={!!s.通过} text={s.通过 ? '核对过' : '红态'} />
+              </header>
+              <dl>
+                <dt>几乎空线</dt>
+                <dd>{s.几乎空线}（深度 {s.深度}）</dd>
+                <dt>线点拍</dt>
+                <dd>
+                  {lp ? `节拍 ${lp.节拍} · 水位 ${lp.水位} · 几乎空=${lp.几乎空} 空=${lp.空}` : '缺失'}
+                </dd>
+                <dt>先行拍数</dt>
+                <dd className={lead.先行拍数 >= 1 ? 'ok-text' : 'bad-text'}>{lead.先行拍数 ?? 0} 拍</dd>
+                <dt>首几乎空 → 首空</dt>
+                <dd>
+                  {lead.首次几乎空节拍 ?? '-'} → {lead.首次空节拍 ?? '-'}
+                  {lead.几乎空先于空 ? '（先于空）' : '（未先于空）'}
+                </dd>
+              </dl>
+              {!s.通过 && (
+                <ul className="ae-reds">
+                  {(s.红因 || []).map((x, i) => (
+                    <li key={i}>{x}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          )
+        })}
+      </div>
+      <table className="plain-table ae-evidence">
+        <thead>
+          <tr>
+            <th>档 / 线值</th>
+            <th>节拍</th>
+            <th>水位</th>
+            <th>几乎空</th>
+            <th>空</th>
+            <th>核对含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          {segs.flatMap((s) =>
+            (s.先行核对?.勾证拍 || []).map((r) => (
+              <tr key={`${s.编号}-${r.节拍}`} className="ae-lead">
+                <td>{s.编号}（线 {s.几乎空线}）</td>
+                <td>{r.节拍}</td>
+                <td>{r.水位}</td>
+                <td>{r.几乎空}</td>
+                <td>{r.空}</td>
+                <td>几乎空=是 且 空=否 · 空为真前的先行拍</td>
+              </tr>
+            )),
+          )}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export default function App() {
   const [tab, setTab] = useState('队册廊')
   const [busy, setBusy] = useState(false)
@@ -52,6 +129,10 @@ export default function App() {
     if (last.深度档 === 1) return 16
     return 32
   }, [wave])
+
+  // 水位牌与波迹共用同一份 AE 核对结论（同轮），任一面加载都会带上
+  const aeReport = wave?.几乎空时序 || level?.几乎空时序 || null
+  const aeRound = wave?.轮次 || level?.轮次 || ''
 
   const refreshStatus = useCallback(async () => {
     setStatus(await api('/api/status'))
@@ -99,14 +180,26 @@ export default function App() {
     setFlash('')
     try {
       const r = await api('/api/sim/run', { method: 'POST' })
+      const lastRow = r.仿真?.节拍?.slice(-1)[0] || null
       setLevel({
         水位: r.仿真?.末态水位,
         满: r.仿真?.末态满,
         空: r.仿真?.末态空,
+        几乎空: lastRow?.几乎空 ?? null,
+        几乎空时序: r.仿真?.几乎空时序,
+        轮次: r.仿真?.轮次,
+        时间戳: r.仿真?.时间戳,
         仿真通过: r.仿真?.通过,
         说明: r.仿真?.日志摘要,
       })
-      setWave({ 节拍: r.仿真?.节拍 || [], 摘要: r.仿真?.日志摘要, 通过: r.仿真?.通过 })
+      setWave({
+        节拍: r.仿真?.节拍 || [],
+        摘要: r.仿真?.日志摘要,
+        通过: r.仿真?.通过,
+        几乎空时序: r.仿真?.几乎空时序,
+        轮次: r.仿真?.轮次,
+        时间戳: r.仿真?.时间戳,
+      })
       setLimits(r.门槛)
       setFlash(r.仿真?.通过 ? `仿真通过 · ${r.仿真?.耗时毫秒} ms` : `仿真未过 · ${r.仿真?.日志摘要}`)
       await refreshStatus()
@@ -271,8 +364,12 @@ export default function App() {
           )}
 
           {(tab === '水位牌' || tab === '入队席' || tab === '出队席') && (
+            <>
             <div className="layout-split">
-              <LevelGauge level={level?.水位} depth={depthHint} />
+              <LevelGauge
+                level={level?.水位}
+                depth={level?.深度档 === 0 ? 8 : level?.深度档 === 1 ? 16 : level?.深度档 === 2 ? 32 : depthHint}
+              />
               <div>
                 <div className="meter-row">
                   <div className="meter">
@@ -284,24 +381,41 @@ export default function App() {
                     <span className="v">{tab === '出队席' ? (level?.空 ?? '-') : (level?.满 ?? '-')}</span>
                   </div>
                   <div className="meter">
+                    <span className="k">几乎空{level?.当前档几乎空线 != null ? `·线${level.当前档几乎空线}` : ''}</span>
+                    <span className={`v ${level?.几乎空 === '是' ? 'ae-on' : 'ae-off'}`}>
+                      {level?.几乎空 ?? '-'}
+                    </span>
+                  </div>
+                  <div className="meter">
                     <span className="k">仿真</span>
                     <span className={`v ${level?.仿真通过 ? 'ok' : 'bad'}`}>
                       {level?.仿真通过 ? '通过' : '未过/未知'}
                     </span>
                   </div>
                 </div>
+                <p className="round-line">
+                  {aeRound
+                    ? `水位牌与波迹同轮：${aeRound}${level?.时间戳 ? ` · ${level.时间戳}` : ''}`
+                    : '尚未跑仿真时，打开本面会自动取最近一轮。'}
+                </p>
                 <p className="note">
                   {tab === '入队席' && '对照波迹屏里写使能=是的节拍，核对水位是否按入队上升。'}
-                  {tab === '出队席' && '对照波迹屏里读使能=是的节拍，核对水位是否按出队下降。'}
+                  {tab === '出队席' && '对照波迹屏里读使能=是的节拍，核对水位是否按出队下降；空为真前应先有几乎空且非空拍。'}
                   {tab === '水位牌' && (level?.说明 || '尚未跑仿真时，打开本面会自动取水位。')}
                 </p>
               </div>
             </div>
+            {tab === '水位牌' && <AePanel report={aeReport} round={aeRound} />}
+            </>
           )}
 
           {tab === '波迹屏' && (
             <>
-              <p className="note">{wave?.摘要}</p>
+              <p className="note">
+                {wave?.摘要}
+                {aeRound ? ` · 同轮 ${aeRound}` : ''}
+              </p>
+              <AePanel report={aeReport} round={aeRound} />
               <div className="wave-board">
                 <table>
                   <thead>
@@ -313,13 +427,18 @@ export default function App() {
                       <th>读</th>
                       <th>读数据</th>
                       <th>满</th>
+                      <th>几乎满</th>
                       <th>空</th>
+                      <th>几乎空</th>
                       <th>水位</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {(wave?.节拍 || []).slice(-60).map((r) => (
-                      <tr key={`${r.节拍}-${r.深度档}-${r.写数据}-${r.读数据}`}>
+                    {(wave?.节拍 || []).slice(-90).map((r) => (
+                      <tr
+                        key={`${r.节拍}-${r.深度档}-${r.写数据}-${r.读数据}`}
+                        className={r.几乎空 === '是' && r.空 === '否' ? 'ae-lead' : ''}
+                      >
                         <td>{r.节拍}</td>
                         <td>{r.深度档}</td>
                         <td>{r.写使能}</td>
@@ -327,12 +446,14 @@ export default function App() {
                         <td>{r.读使能}</td>
                         <td>{r.读数据}</td>
                         <td>{r.满}</td>
+                        <td>{r.几乎满}</td>
                         <td>{r.空}</td>
+                        <td className={r.几乎空 === '是' ? 'ae-cell-on' : ''}>{r.几乎空}</td>
                         <td>{r.水位}</td>
                       </tr>
                     ))}
                     {!(wave?.节拍 || []).length && (
-                      <tr><td colSpan={9}>尚未跑仿真，或节拍为空。</td></tr>
+                      <tr><td colSpan={11}>尚未跑仿真，或节拍为空。</td></tr>
                     )}
                   </tbody>
                 </table>

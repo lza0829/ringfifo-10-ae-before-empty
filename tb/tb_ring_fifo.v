@@ -43,6 +43,84 @@ module tb_ring_fifo;
         end
     endtask
 
+    // 几乎空先行时序专演（线值与队册一致，按深度档各抽测，禁止串用）：
+    //   sel=0 浅环 R08 线=2；sel=1 中环 R16 线=3（主验：水位十逐步出到空）；
+    //   sel=2 深环 R32 线=4。
+    // 逐拍核对四条契约：
+    //   1) 水位 > line 时 almost_empty 必须为假（高水位不得误闪）；
+    //   2) 水位 <= line 时 almost_empty 必须为真（到线必亮，含线点）；
+    //   3) empty 为真时 almost_empty 必真（空真则几乎空真）；
+    //   4) 首次空之前至少有一拍 almost_empty=1 且 empty=0（几乎空先于空）。
+    task automatic ae_drain_scn;
+        input integer sel;
+        input integer line;
+        input integer from;
+        integer k;
+        integer lead;
+        integer line_pt;
+        begin
+            lead = 0;
+            line_pt = 0;
+            depth_sel = sel[1:0];
+            wr_en = 0;
+            rd_en = 0;
+            wr_data = 0;
+            rst_n = 0; tick;
+            rst_n = 1; tick;
+            $display("AESCEN BEGIN sel=%0d line=%0d from=%0d cyc=%0d", sel, line, from, cycle);
+
+            for (k = 0; k < from; k = k + 1) begin
+                wr_en = 1; wr_data = 8'h10 + k[7:0]; tick;
+            end
+            wr_en = 0; tick;
+
+            for (k = 0; k < from; k = k + 1) begin
+                rd_en = 1; tick;
+                if (level > line) begin
+                    if (almost_empty) begin
+                        $display("FAIL AE-GLITCH sel=%0d lvl=%0d line=%0d cyc=%0d",
+                            sel, level, line, cycle);
+                        fail = fail + 1;
+                    end
+                end
+                if (level <= line) begin
+                    if (!almost_empty) begin
+                        $display("FAIL AE-MISS sel=%0d lvl=%0d line=%0d cyc=%0d",
+                            sel, level, line, cycle);
+                        fail = fail + 1;
+                    end
+                end
+                if (empty) begin
+                    if (!almost_empty) begin
+                        $display("FAIL AE-EMPTY-IMPL sel=%0d cyc=%0d", sel, cycle);
+                        fail = fail + 1;
+                    end
+                    if (lead == 0) begin
+                        $display("FAIL AE-NO-LEAD sel=%0d line=%0d cyc=%0d",
+                            sel, line, cycle);
+                        fail = fail + 1;
+                    end
+                end else if (almost_empty) begin
+                    lead = lead + 1;
+                end
+                if ((level == line) && almost_empty && !empty)
+                    line_pt = line_pt + 1;
+            end
+            rd_en = 0; tick;
+
+            $display("AESCEN END sel=%0d line=%0d from=%0d lead=%0d linepoint=%0d cyc=%0d",
+                sel, line, from, lead, line_pt, cycle);
+            if (lead < 1) begin
+                $display("FAIL AE-LEAD-TOTAL sel=%0d line=%0d", sel, line);
+                fail = fail + 1;
+            end
+            if (line_pt < 1) begin
+                $display("FAIL AE-LINEPOINT sel=%0d line=%0d", sel, line);
+                fail = fail + 1;
+            end
+        end
+    endtask
+
     initial begin
         cycle = 0;
         fail = 0;
@@ -127,6 +205,15 @@ module tb_ring_fifo;
             rd_en = 1; tick;
         end
         rd_en = 0; tick; expect_level(12);
+
+        // ===== 几乎空先行时序专演：三档线值各抽测，互不串用 =====
+        // 浅环 R08：深度 8、几乎空线 2，水位八逐步出到空
+        ae_drain_scn(0, 2, 8);
+        // 深环 R32：深度 32、几乎空线 4，水位二十逐步出到空（切档抽测不冲中环结论）
+        ae_drain_scn(2, 4, 20);
+        // 中环 R16（主验）：深度 16、几乎空线 3，水位十逐步出到空，
+        // 须在空为真前至少有一拍「几乎空且非空」，且水位三当拍必亮
+        ae_drain_scn(1, 3, 10);
 
         if (fail == 0) $display("PASS all");
         else $display("FAIL count=%0d", fail);

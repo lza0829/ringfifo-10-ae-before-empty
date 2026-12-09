@@ -1,0 +1,5 @@
+read_verilog /workspace/rtl/ring_fifo.v /workspace/rtl/ring_fifo_top.v
+hierarchy -check -top ring_fifo_top
+proc; opt
+synth -top ring_fifo_top
+stat

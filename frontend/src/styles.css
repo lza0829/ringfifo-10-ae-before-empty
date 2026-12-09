@@ -386,4 +386,85 @@ body {
   .layout-split { grid-template-columns: 1fr; }
   .twin { grid-template-columns: 1fr; }
   .meter-row { grid-template-columns: 1fr; }
+  .ae-cards { grid-template-columns: 1fr; }
 }
+
+/* ===== 几乎空先于空：同轮核对面板与波迹先行高亮 ===== */
+.round-line {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--cyan-ink);
+  margin: 0.25rem 0;
+}
+.meter .v.ae-on { color: var(--copper-deep); }
+.meter .v.ae-off { color: var(--muted); }
+.ok-text { color: var(--ok); font-weight: 650; }
+.bad-text { color: var(--bad); font-weight: 650; }
+
+.ae-panel {
+  margin-top: 1.1rem;
+  border: 1px solid #b7ad9f;
+  background: rgba(255, 252, 247, 0.72);
+  padding: 0.9rem 1rem 1rem;
+}
+.ae-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.ae-panel-head h3 { margin: 0; font-size: 1.02rem; letter-spacing: 0.03em; }
+.round-chip {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--cyan-ink);
+  border: 1px solid #9fc4c8;
+  padding: 0.1rem 0.4rem;
+}
+.ae-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.7rem;
+  margin: 0.7rem 0;
+}
+.ae-card {
+  border: 1px solid #b7ad9f;
+  background: #fbf7ef;
+  padding: 0.7rem 0.8rem;
+}
+.ae-card.ok { border-left: 4px solid var(--ok); }
+.ae-card.bad { border-left: 4px solid var(--bad); background: #fbeeee; }
+.ae-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.ae-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.18rem 0.6rem;
+  margin: 0;
+  font-size: 0.84rem;
+}
+.ae-card dt { color: var(--muted); }
+.ae-card dd {
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.ae-reds {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bad);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.ae-evidence { margin-top: 0.4rem; font-size: 0.82rem; }
+.ae-evidence th,
+.ae-evidence td { padding: 0.35rem 0.4rem; }
+.plain-table tr.ae-lead td { background: rgba(196, 92, 42, 0.12); }
+.wave-board tr.ae-lead td { background: rgba(196, 92, 42, 0.3); }
+.wave-board td.ae-cell-on { color: #f0b48a; font-weight: 650; }
+

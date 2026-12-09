@@ -12,7 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .catalog import DRILLS, INSTANCES
+from .catalog import DRILLS, INSTANCES, SEL_TO_INSTANCE
+from .ae_check import analyze_ae, parse_ae_markers
 
 
 @dataclass
@@ -48,6 +49,12 @@ class RingWorkspace:
             "综合器": bool(self._yosys),
             "说明": "缺工具时门闩记为未过，须在容器内安装工具链。",
         }
+
+    def _round_tag(self, prefix: str, ordinal: int) -> tuple[str, str]:
+        """生成同轮可分的轮次号与人类时间戳（每次仿真/综合各取一号）。"""
+        compact = time.strftime("%Y%m%d-%H%M%S")
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+        return f"{prefix}-{ordinal:04d}-{compact}", stamp
 
     def _parse_rows(self, log: str) -> list[dict[str, Any]]:
         rows = []
@@ -130,6 +137,8 @@ class RingWorkspace:
                 return out
 
         rows = self._parse_rows(log)
+        markers = parse_ae_markers(log)
+        ae_report = analyze_ae(rows, markers)
         fail_n = 0
         if re.search(r"FAIL\s+count=(\d+)", log):
             fail_n = int(re.search(r"FAIL\s+count=(\d+)", log).group(1))
@@ -139,16 +148,27 @@ class RingWorkspace:
         ms = (time.perf_counter() - t0) * 1000
         self.stats.last_sim_ms = ms
         self.stats.sim_count += 1
+        round_id, stamp = self._round_tag("SIM", self.stats.sim_count)
         out = {
             "通过": fail_n == 0 and bool(rows),
             "失败条数": fail_n,
             "耗时毫秒": round(ms, 2),
+            "轮次": round_id,
+            "时间戳": stamp,
             "节拍": rows,
+            "AE标记": markers,
+            "几乎空时序": ae_report,
             "日志摘要": "仿真通过" if fail_n == 0 else f"仿真未过，失败 {fail_n} 条",
             "末态水位": last["水位"] if last else None,
             "末态满": last["满"] if last else None,
             "末态空": last["空"] if last else None,
         }
+        # 仿真整体通过还要求三档几乎空时序核对全绿（波迹可核、先行可证）
+        if out["通过"] and not ae_report.get("通过"):
+            out["通过"] = False
+            out["日志摘要"] = "仿真断言全过，但几乎空时序核对未过：" + "；".join(
+                ae_report.get("中环主验", {}).get("红因", []) or ["中环时序红态"]
+            )
         self._last_sim = out
         self.stats.history.append(
             {
@@ -202,17 +222,25 @@ stat
             self._last_synth = out
             return out
 
-        # 只认推断锁存与 $_DLATCH 单元；避免把日志里普通英文误计
-        latch_hits = len(re.findall(r"inferred latch", log, re.I))
-        latch_hits += len(re.findall(r"\$_DLATCH", log))
+        # 锁存判定只认两类硬证据：最终 stat 单元表里的 $_DLATCH* 单元行，
+        # 以及「inferring/inferred latch」推断警告。PROC_DLATCH 过程里的
+        # 小写 ($dlatch) 内部消息既不是单元也不是推断警告，不计入。
+        latch_cells = len(re.findall(r"(?m)^\s*\$_DLATCH[A-Z0-9_]*\s+\d+\s*$", log))
+        latch_warns = len(re.findall(r"inferr(?:ing|ed)?\s+latch", log, re.I))
+        latch_hits = latch_cells + latch_warns
         ms = (time.perf_counter() - t0) * 1000
         self.stats.last_synth_ms = ms
         self.stats.synth_count += 1
+        round_id, stamp = self._round_tag("SYN", self.stats.synth_count)
         ok = r.returncode == 0 and latch_hits == 0
         out = {
             "通过": ok,
             "锁存告警": latch_hits,
+            "锁存单元": latch_cells,
+            "锁存推断警告": latch_warns,
             "耗时毫秒": round(ms, 2),
+            "轮次": round_id,
+            "时间戳": stamp,
             "说明": "综合无锁存告警" if ok else f"综合未过或出现锁存告警 {latch_hits}",
         }
         self._last_synth = out
@@ -228,17 +256,48 @@ stat
 
     def level_view(self) -> dict[str, Any]:
         sim = self._last_sim or self.run_sim()
+        rows = sim.get("节拍") or []
+        last = rows[-1] if rows else None
+        report = sim.get("几乎空时序") or {}
+        last_sel = int(last["深度档"]) if last else None
+        line = int(SEL_TO_INSTANCE[last_sel]["几乎空线"]) if last_sel in SEL_TO_INSTANCE else None
         return {
+            # 水位牌头牌：与波迹末拍同一行、同一轮
             "水位": sim.get("末态水位"),
             "满": sim.get("末态满"),
             "空": sim.get("末态空"),
-            "说明": "取最近一次仿真末态；未跑过则先自动仿真。",
+            "几乎满": last.get("几乎满") if last else None,
+            "几乎空": last.get("几乎空") if last else None,
+            "深度档": last_sel,
+            "当前档几乎空线": line,
+            "轮次": sim.get("轮次"),
+            "时间戳": sim.get("时间戳"),
+            "说明": "取最近一次仿真末态（与波迹同轮同行）；未跑过则先自动仿真。",
             "仿真通过": sim.get("通过"),
+            "几乎空时序": report,
+            "中环核对": report.get("中环主验"),
         }
 
     def wave_view(self) -> dict[str, Any]:
         sim = self._last_sim or self.run_sim()
-        return {"节拍": sim.get("节拍") or [], "摘要": sim.get("日志摘要"), "通过": sim.get("通过")}
+        return {
+            "节拍": sim.get("节拍") or [],
+            "AE标记": sim.get("AE标记") or [],
+            "几乎空时序": sim.get("几乎空时序") or {},
+            "轮次": sim.get("轮次"),
+            "时间戳": sim.get("时间戳"),
+            "摘要": sim.get("日志摘要"),
+            "通过": sim.get("通过"),
+        }
+
+    def ae_view(self) -> dict[str, Any]:
+        sim = self._last_sim or self.run_sim()
+        return {
+            "轮次": sim.get("轮次"),
+            "时间戳": sim.get("时间戳"),
+            "仿真通过": sim.get("通过"),
+            "几乎空时序": sim.get("几乎空时序") or {},
+        }
 
     def run_drill(self, code: str) -> dict[str, Any]:
         meta = next((d for d in DRILLS if d["编号"] == code), None)
@@ -248,6 +307,7 @@ stat
         self.stats.drill_count += 1
         ok = False
         detail = ""
+        ae_seg: dict[str, Any] | None = None
         last_rows = sim.get("节拍") or []
         last = last_rows[-1] if last_rows else None
         if code == "A08":
@@ -303,6 +363,23 @@ stat
         elif code == "A12":
             ok = any(r["满"] == "是" and r["水位"] == 8 and r["深度档"] == 0 for r in last_rows)
             detail = "同拍读写后满态仍可见" if ok else "未见满态守恒"
+        elif code in ("A13", "A14", "A15"):
+            # 几乎空先行时序演阵：直接消费唯一核对口径，不在演阵里另写一套比较
+            sel = {"A13": 1, "A14": 0, "A15": 2}[code]
+            report = sim.get("几乎空时序") or {}
+            ae_seg = (report.get("分档") or {}).get(str(sel)) or {}
+            lead = ae_seg.get("先行核对") or {}
+            ok = bool(ae_seg.get("通过"))
+            if ok:
+                lp = lead.get("线点拍") or {}
+                detail = (
+                    f"{ae_seg.get('编号')} 几乎空线={ae_seg.get('几乎空线')}："
+                    f"线点拍 节拍{lp.get('节拍')} 水位{lp.get('水位')} 几乎空={lp.get('几乎空')} 空={lp.get('空')}；"
+                    f"空为真前有 {lead.get('先行拍数')} 拍「几乎空且非空」，"
+                    f"首次几乎空节拍={lead.get('首次几乎空节拍')} 早于首次空节拍={lead.get('首次空节拍')}"
+                )
+            else:
+                detail = "几乎空时序核对未过：" + "；".join(ae_seg.get("红因") or ["未知红态"])
         else:
             ok = bool(sim.get("通过"))
             detail = "整包仿真口径"
@@ -312,6 +389,9 @@ stat
             "核对通过": ok and sim.get("失败条数", 1) == 0 if code != "A08" else ok,
             "说明": detail,
             "耗时毫秒": sim.get("耗时毫秒"),
+            "轮次": sim.get("轮次"),
+            "时间戳": sim.get("时间戳"),
+            "几乎空核对": ae_seg,
             "进程异常": 0,
         }
 

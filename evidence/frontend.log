@@ -1,0 +1,9 @@
+[edge] dist=/workspace/frontend/dist
+[edge] http://0.0.0.0:8020 -> api proxy http://127.0.0.1:13020
+[edge] 127.0.0.1 "GET / HTTP/1.1" 200 -
+[edge] 127.0.0.1 "GET /assets/index-DjdpxWWl.js HTTP/1.1" 200 -
+[edge] 127.0.0.1 "GET /assets/index-BwEeMNnc.css HTTP/1.1" 200 -
+[edge] 127.0.0.1 "GET /api/health HTTP/1.1" 200 -
+[edge] 127.0.0.1 "POST /api/sim/run HTTP/1.1" 200 -
+[edge] 127.0.0.1 "GET /api/level HTTP/1.1" 200 -
+[edge] 127.0.0.1 "GET /api/wave HTTP/1.1" 200 -

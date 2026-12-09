@@ -1,0 +1,11 @@
+--- rtl/ring_fifo.v
++++ evidence-mut/ring_fifo.v
+@@ -36,7 +36,7 @@
+     assign full  = (level == DEPTH);
+     // 底座：almost_full 用「>= ALMOST_FULL」——题面可要求改成严格 > 或跟满绑一轴
+     assign almost_full  = (level >= ALMOST_FULL);
+-    assign almost_empty = (level <= ALMOST_EMPTY);
++    assign almost_empty = (level == 0); // RED-MUTATION same-cycle-only
+ 
+     integer i;
+     always @(posedge clk or negedge rst_n) begin
